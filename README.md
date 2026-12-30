@@ -67,7 +67,7 @@ The December 30 CPU-default run passed 254 checks and skipped 168. The separate 
 - [MLX implementations](src/mlx_experiments/) include tiled matrix products, several backward passes, precision experiments and patch sampling. Some routines assume the original caller validated dimensions. Start with the four bounded examples.
 - [Optional C++ experiments](native/) cover buffer reuse and a CPU row split. They are separate from the Python install. They were not rebuilt for this snapshot.
 - [Host code](research/host/) shows where the kernels ran. [Earlier prototypes](research/prototypes/) preserve alternatives for expert routing, vision and batching. They have separate dependencies.
-- [The register](research/studies.json) covers 24 diagnostic records, including 35 rejected checks and two pending checks. The [lab notes](research/) explain them in plain language and in technical terms. This is a bounded record. It cannot recover every unlogged failure.
+- [The register](research/studies.json) covers 24 diagnostic records, including 35 rejected checks and two pending checks. The [lab notes](research/) explain them in plain language and in technical terms. Read the [failure reports](research/failures.md) and [21 training summaries](research/diagnostics/) for additional cases, including a vision benchmark that lost its picture and ten faster variants that failed numerical checks. This is a bounded record. It cannot recover every unlogged failure.
 - [How to contribute](CONTRIBUTING.md) describes one main branch, short-lived changes and evidence for a new experiment.
 
 ## License and provenance

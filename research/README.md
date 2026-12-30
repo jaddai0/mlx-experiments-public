@@ -2,7 +2,7 @@
 
 This notebook covers image models, language, vision and speech. The test machine for the Metal work was a Mac Studio with an M3 Ultra and 512 GB of unified memory. Software versions and workloads changed over the year. Compare rows within a study.
 
-[Measured timings](timings.json) · [MOSS images and activation counts](moss/) · [Study register](studies.json) · [Older code](prototypes/) · [Host integrations](host/)
+[Failures and corrections](failures.md) · [Training comparisons](diagnostics/) · [Measured timings](timings.json) · [MOSS images and activation counts](moss/) · [Study register](studies.json) · [Older code](prototypes/) · [Host integrations](host/)
 
 ## How to read the record
 
