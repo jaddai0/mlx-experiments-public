@@ -1,0 +1,22 @@
+{
+  "name": "mlx-qk-norm-rope",
+  "version": 1,
+  "id": "_mlx_qk_norm_rope_metal_e35662277391",
+  "source": "https://github.com/jaddai0/mlx-experiments-public",
+  "license": "LicenseRef-MITNC-1.0",
+  "backend": {
+    "type": "metal"
+  },
+  "digest": {
+    "algorithm": "sha256",
+    "files": {
+      "qk_norm_rope.py": "ebnpGUShpzQaWCkg5r53+bwcYMPa4Xn6nL7YtBFmdRc=",
+      "__init__.py": "hkHAt0CKU9hQAW3Qiz3UH+tPGkS3BmCy2G8CLq/D0DY=",
+      "symbols.json": "XWyDSDkJHuNm0glv7Kh0l//QeTLXKIi8Z3z3BOdrIgA="
+    }
+  },
+  "build-layout": "files",
+  "kernels-minver": "0.19.0",
+  "python-depends": [],
+  "kernel-depends": []
+}

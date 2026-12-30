@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "module": "_mlx_fused_adamw_ema_metal_79db66e582b9",
+  "functions": [
+    {
+      "name": "prepare",
+      "qualname": "prepare",
+      "module": "_mlx_fused_adamw_ema_metal_79db66e582b9.adamw_ema",
+      "kind": "function",
+      "doc": "Build a lazy clip coefficient without mutating weights, moments, LR or step.",
+      "signature": {
+        "parameters": [
+          {
+            "name": "optimizer",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": null
+          },
+          {
+            "name": "gradients",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": null
+          },
+          {
+            "name": "parameters",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "dict[str, mx.array]"
+          },
+          {
+            "name": "ema",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "dict[str, mx.array]"
+          },
+          {
+            "name": "max_norm",
+            "kind": "KEYWORD_ONLY",
+            "default": null,
+            "annotation": "float | None"
+          }
+        ],
+        "return_annotation": "Prepared | None"
+      }
+    },
+    {
+      "name": "prepare_adapter",
+      "qualname": "prepare_adapter",
+      "module": "_mlx_fused_adamw_ema_metal_79db66e582b9.adamw_ema",
+      "kind": "function",
+      "doc": "For trainers that check finiteness before accepting a step and changing LR.\n\nUse their existing no-clipping path when a non-positive bound disables clipping.\nLeave lazy initialization to the stock optimizer on update one.",
+      "signature": {
+        "parameters": [
+          {
+            "name": "optimizer",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": null
+          },
+          {
+            "name": "gradients",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": null
+          },
+          {
+            "name": "module",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": null
+          },
+          {
+            "name": "shadow",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": null
+          },
+          {
+            "name": "max_norm",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "float"
+          }
+        ],
+        "return_annotation": "Prepared | PreparedLoRAPlus | None"
+      }
+    },
+    {
+      "name": "try_update",
+      "qualname": "try_update",
+      "module": "_mlx_fused_adamw_ema_metal_79db66e582b9.adamw_ema",
+      "kind": "function",
+      "doc": "Return None without advancing unsupported optimizers.\n\nInputs are the original gradient tree and flat, name-matched parameters\nand shadow. For pre-clipped gradients pass max_norm=None. Select incremental\nfor e + (1 - decay) * (p - e), weighted sums otherwise. On success install\nthe returned parameters and EMA together. All kernels finish before any\nAdam state is published.",
+      "signature": {
+        "parameters": [
+          {
+            "name": "optimizer",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": null
+          },
+          {
+            "name": "gradients",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": null
+          },
+          {
+            "name": "parameters",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "dict[str, mx.array]"
+          },
+          {
+            "name": "ema",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "dict[str, mx.array]"
+          },
+          {
+            "name": "decay",
+            "kind": "KEYWORD_ONLY",
+            "default": null,
+            "annotation": "float"
+          },
+          {
+            "name": "max_norm",
+            "kind": "KEYWORD_ONLY",
+            "default": null,
+            "annotation": "float | None"
+          },
+          {
+            "name": "incremental",
+            "kind": "KEYWORD_ONLY",
+            "default": "False",
+            "annotation": "bool"
+          }
+        ],
+        "return_annotation": "Update | None"
+      }
+    }
+  ],
+  "layers": []
+}

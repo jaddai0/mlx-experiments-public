@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "module": "_mlx_qk_norm_rope_metal_e35662277391",
+  "functions": [
+    {
+      "name": "inference_qk",
+      "qualname": "inference_qk",
+      "module": "_mlx_qk_norm_rope_metal_e35662277391.qk_norm_rope",
+      "kind": "function",
+      "doc": "BF16 [sin | cos] inference. Return None for callers to run their native QK path.\n\nKeep weights and the table in BF16. MOSS rounds each RoPE product before summation.\nTraining continues to use qk_norm_rope and its analytic VJP.",
+      "signature": {
+        "parameters": [
+          {
+            "name": "q",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "mx.array"
+          },
+          {
+            "name": "k",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "mx.array"
+          },
+          {
+            "name": "wq",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "mx.array"
+          },
+          {
+            "name": "wk",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "mx.array"
+          },
+          {
+            "name": "rope",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "mx.array"
+          },
+          {
+            "name": "heads",
+            "kind": "KEYWORD_ONLY",
+            "default": null,
+            "annotation": "int"
+          },
+          {
+            "name": "eps",
+            "kind": "KEYWORD_ONLY",
+            "default": null,
+            "annotation": "float"
+          },
+          {
+            "name": "round_products",
+            "kind": "KEYWORD_ONLY",
+            "default": null,
+            "annotation": "bool"
+          }
+        ],
+        "return_annotation": "tuple[mx.array, mx.array] | None"
+      }
+    },
+    {
+      "name": "qk_norm_rope",
+      "qualname": "qk_norm_rope",
+      "module": "_mlx_qk_norm_rope_metal_e35662277391.qk_norm_rope",
+      "kind": "function",
+      "doc": "RMSNorm per head + rotate-half RoPE for Q and K, returned head-major ``(B, H, L, D)`` in the input dtype.\n\n``q``/``k`` are the projection outputs ``(B, L, H*D)``; ``weight_*`` the norm weights ``(D,)``. ``rope`` is MOSS's\ntable ``(1, L, D)`` as ``[sin | cos]`` (``rope_layout=\"moss\"``) or Anima's shared or per-image\n``([B,] >= L, D/2, 2, 2)`` rotation matrices\n``[[cos, -sin], [sin, cos]]`` (``rope_layout=\"anima\"``; its entries are rounded to the input dtype before use, as\n``anima_dit.apply_rotary_pos_emb`` does). ``rope_layout=\"none\"`` (``rope`` ignored) is the norm alone, for\ncross-attention, where ``k`` may have another length than ``q``. The norm output is rounded to the input dtype\nwhen the weights are not float32, as ``mx.fast.rms_norm`` does.",
+      "signature": {
+        "parameters": [
+          {
+            "name": "q",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "mx.array"
+          },
+          {
+            "name": "k",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "mx.array"
+          },
+          {
+            "name": "weight_q",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "mx.array"
+          },
+          {
+            "name": "weight_k",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "mx.array"
+          },
+          {
+            "name": "rope",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "mx.array | None"
+          },
+          {
+            "name": "heads",
+            "kind": "KEYWORD_ONLY",
+            "default": null,
+            "annotation": "int"
+          },
+          {
+            "name": "eps",
+            "kind": "KEYWORD_ONLY",
+            "default": null,
+            "annotation": "float"
+          },
+          {
+            "name": "backend",
+            "kind": "KEYWORD_ONLY",
+            "default": "None",
+            "annotation": "str | None"
+          },
+          {
+            "name": "rope_layout",
+            "kind": "KEYWORD_ONLY",
+            "default": "'moss'",
+            "annotation": "str"
+          }
+        ],
+        "return_annotation": "tuple[mx.array, mx.array]"
+      }
+    },
+    {
+      "name": "default_backend",
+      "qualname": "default_backend",
+      "module": "_mlx_qk_norm_rope_metal_e35662277391.qk_norm_rope",
+      "kind": "function",
+      "doc": null,
+      "signature": {
+        "parameters": [],
+        "return_annotation": "str"
+      }
+    },
+    {
+      "name": "probe",
+      "qualname": "probe",
+      "module": "_mlx_qk_norm_rope_metal_e35662277391.qk_norm_rope",
+      "kind": "function",
+      "doc": "Build and run the kernel once per table layout (and norm-only with a shorter k) on a small case and compare\nforward and VJP with the ``ops`` backend (same maths): ``(True, None)`` or ``(False, reason)``. Cached per process once tried on the GPU.",
+      "signature": {
+        "parameters": [],
+        "return_annotation": "tuple[bool, str | None]"
+      }
+    }
+  ],
+  "layers": []
+}

@@ -101,10 +101,15 @@ def export(base):
         variant = root / 'build/mlx-metal'
         variant.mkdir(parents=True, exist_ok=False)
         shutil.copyfile(ROOT / 'LICENSE', root / 'LICENSE')
-        if (ROOT/'hf'/name/'README.md').is_file():
-            shutil.copyfile(ROOT/'hf'/name/'README.md', root/'README.md')
+        shutil.copyfile(ROOT/'hf'/name/'README.md', root/'README.md')
         if name == 'mlx-moss-image':
-            shutil.copytree(ROOT/'research/moss',root/'evidence')
+            images = ROOT / 'research/moss'
+            evidence = root / 'evidence'
+            evidence.mkdir()
+            for pair in ('raw', 'ema', 'stack'):
+                for view in ('before', 'after', 'difference'):
+                    shutil.copy(images / f'{pair}-{view}.png', evidence)
+            shutil.copy(images / 'measurements.json', evidence)
         sources = {m + '.py':code(m) for m in files}
         sources['__init__.py'] = entry
         digests = {}

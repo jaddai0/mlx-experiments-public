@@ -1,7 +1,7 @@
 ---
 license: other
 license_name: mitnc-1.0
-license_link: https://huggingface.co/kernels/jaddai/mlx-moss-image/blob/main/LICENSE
+license_link: https://github.com/jaddai0/mlx-experiments-public/blob/main/LICENSE
 tags:
 - kernels
 - mlx
@@ -20,11 +20,15 @@ In isolation, packed SITU cost 44.010 ms on first use against 1.367 ms for direc
 
 On Apple silicon with Python 3.12, install `mlx==0.32.5` and `kernels==0.19.3`. The Metal shaders compile at first use. Review the source before allowing this repository to execute code.
 
+From the root of the [GitHub checkout](https://github.com/jaddai0/mlx-experiments-public), run the local example. No account, network access or model weights are required after installation.
+
 ```python
 import mlx.core as mx
-from kernels import get_kernel
-k = get_kernel("jaddai/mlx-moss-image", version=1, backend="metal",
-               trust_remote_code=["jaddai/mlx-moss-image"])
+from pathlib import Path
+from kernels import get_local_kernel
+
+k = get_local_kernel(Path("hf/mlx-moss-image").resolve(), backend="metal",
+                     trust_remote_code=True)
 x = mx.ones((1, 37, 256), mx.bfloat16)
 hidden = k.situ(x)
 out = k.project(hidden, mx.eye(128, dtype=mx.bfloat16))
@@ -32,7 +36,15 @@ mx.eval(out)
 assert out.shape == (1, 37, 128)
 ```
 
-[Public source and tests](https://github.com/jaddai0/mlx-experiments-public) · [Build script](https://github.com/jaddai0/mlx-experiments-public/blob/main/scripts/build_hub.py) · [License](https://huggingface.co/kernels/jaddai/mlx-moss-image/blob/main/LICENSE)
+Once the corresponding v1 release is available on the Hub, you can replace the local loader with this call. Review the published revision before granting trust.
+
+```python
+from kernels import get_kernel
+k = get_kernel("jaddai/mlx-moss-image", version=1, backend="metal",
+               trust_remote_code=["jaddai/mlx-moss-image"])
+```
+
+[Public source and tests](https://github.com/jaddai0/mlx-experiments-public) · [Build script](https://github.com/jaddai0/mlx-experiments-public/blob/main/scripts/build_hub.py) · [License](https://github.com/jaddai0/mlx-experiments-public/blob/main/LICENSE)
 
 MITNC-1.0 is a source-available, MIT-derived license. It excludes Anthropic, PBC and the parties defined in Section 2. Keep the notice and exclusion when redistributing. Upstream dependencies retain their own licenses.
 
@@ -48,9 +60,9 @@ Each row shows a matched 224 × 224 crop and a grayscale error map. Black means 
 
 | Run | Before | Optimized | Difference ×16 |
 | --- | --- | --- | --- |
-| Raw · 50 steps | ![Raw water before](https://huggingface.co/kernels/jaddai/mlx-moss-image/resolve/main/evidence/raw-before.png) | ![Raw water after](https://huggingface.co/kernels/jaddai/mlx-moss-image/resolve/main/evidence/raw-after.png) | ![Raw error](https://huggingface.co/kernels/jaddai/mlx-moss-image/resolve/main/evidence/raw-difference.png) |
-| EMA · 50 steps | ![EMA water before](https://huggingface.co/kernels/jaddai/mlx-moss-image/resolve/main/evidence/ema-before.png) | ![EMA water after](https://huggingface.co/kernels/jaddai/mlx-moss-image/resolve/main/evidence/ema-after.png) | ![EMA error](https://huggingface.co/kernels/jaddai/mlx-moss-image/resolve/main/evidence/ema-difference.png) |
-| EMA · two adapters · 4 steps | ![Hair and collar before](https://huggingface.co/kernels/jaddai/mlx-moss-image/resolve/main/evidence/stack-before.png) | ![Hair and collar after](https://huggingface.co/kernels/jaddai/mlx-moss-image/resolve/main/evidence/stack-after.png) | ![Portrait error](https://huggingface.co/kernels/jaddai/mlx-moss-image/resolve/main/evidence/stack-difference.png) |
+| Raw · 50 steps | ![Raw water before](evidence/raw-before.png) | ![Raw water after](evidence/raw-after.png) | ![Raw error](evidence/raw-difference.png) |
+| EMA · 50 steps | ![EMA water before](evidence/ema-before.png) | ![EMA water after](evidence/ema-after.png) | ![EMA error](evidence/ema-difference.png) |
+| EMA · two adapters · 4 steps | ![Hair and collar before](evidence/stack-before.png) | ![Hair and collar after](evidence/stack-after.png) | ![Portrait error](evidence/stack-difference.png) |
 
 Selection favors differences. We searched a 16-pixel grid and picked the crop with the highest mean absolute RGB error in each pair. Upper-left coordinates in pixels are (640,528), (608,432) and (560,352). All numbers below use **full frames**. Pixel counts include any change in any channel.
 
@@ -92,4 +104,4 @@ The recordings show a change in which responses dominate. They do not establish 
 - Active seconds include model preparation, first step, sampling, decoding, PNG write and worker cleanup. They exclude process launch and shared-GPU pauses. The main two-image processes took 1,032.00 and 2,699.17 s elapsed, with 603.17 and 2,308.15 s of waiting. Repeat processes took 2,559.36 and 1,457.08 s. The short processes took 31.10 and 35.57 s. Wall time did not consistently improve.
 - This is an observation of a specific worker, not a prediction for an individual kernel. The historical worker is represented by [its routing and projection code](https://github.com/jaddai0/mlx-experiments-public/blob/main/research/host/comfy_moss.py). The public VAE kernels include a later grid-indexing repair for large images. The timings predate that repair. Model weights, full frames, adapter files and per-channel traces are not included.
 
-[Full-frame metrics, timing boundaries, crop coordinates, RGB hashes and all 42 block summaries](https://huggingface.co/kernels/jaddai/mlx-moss-image/resolve/main/evidence/measurements.json) · [Check the crops](https://github.com/jaddai0/mlx-experiments-public/blob/main/scripts/check_evidence.py) · [Compare your own paired captures](https://github.com/jaddai0/mlx-experiments-public/blob/main/scripts/compare_peaks.py)
+[Full-frame metrics, timing boundaries, crop coordinates, RGB hashes and all 42 block summaries](evidence/measurements.json) · [Check the crops](https://github.com/jaddai0/mlx-experiments-public/blob/main/scripts/check_evidence.py) · [Compare your own paired captures](https://github.com/jaddai0/mlx-experiments-public/blob/main/scripts/compare_peaks.py)

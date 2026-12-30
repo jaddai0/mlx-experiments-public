@@ -1,0 +1,23 @@
+{
+  "name": "mlx-lora-merge",
+  "version": 1,
+  "id": "_mlx_lora_merge_metal_eb136946a425",
+  "source": "https://github.com/jaddai0/mlx-experiments-public",
+  "license": "LicenseRef-MITNC-1.0",
+  "backend": {
+    "type": "metal"
+  },
+  "digest": {
+    "algorithm": "sha256",
+    "files": {
+      "attention.py": "OpTXb1nnIOAAu6tqkmt8OV/8+eVbHNjSTGvcORoCWFU=",
+      "lora_merge.py": "ydd6iAfDJhv5M8q/Y8y70tvZ+J7Fc6tPFpnsYaxn+oQ=",
+      "__init__.py": "atp15ApHmZ6Uaa8sBEvkUPTKRvcOEKJulW5/mib1d/k=",
+      "symbols.json": "ZGYnfl6FFXRYE2wyyXV3b4wJ2Phg8UL7xHr+5QeXzGg="
+    }
+  },
+  "build-layout": "files",
+  "kernels-minver": "0.19.0",
+  "python-depends": [],
+  "kernel-depends": []
+}

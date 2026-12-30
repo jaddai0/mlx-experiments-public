@@ -18,12 +18,14 @@ These are the highest-error 224-pixel windows on a regular grid. The [full compa
 
 ## Four packages for Apple silicon
 
-| Hub package | What it does | Main limit |
+The [four packages](hf/) work directly from this checkout. Hugging Face is reviewing kernel publishing access. Use the local examples until a release is available there.
+
+| Package | What it does | Main limit |
 | --- | --- | --- |
-| [AdamW + EMA](https://huggingface.co/kernels/jaddai/mlx-fused-adamw-ema) | Clips gradients and updates weights, moments and a moving average. | Slower on the small test below. Needs supported initialized state. |
-| [LoRA merge](https://huggingface.co/kernels/jaddai/mlx-lora-merge) | Adds a low-rank correction while the matrix result is still in registers. | Dense tiled weights only. Check both rounding order and read time. |
-| [QK normalization and RoPE](https://huggingface.co/kernels/jaddai/mlx-qk-norm-rope) | Rescales and rotates queries and keys before attention. | The analytic backward differs from differentiating through rounded intermediates. |
-| [MOSS Image](https://huggingface.co/kernels/jaddai/mlx-moss-image) | Exposes SITU, modulation, rotary, projection and VAE operations used by the image worker. | Output changes. A host still supplies the model and sampling loop. |
+| [AdamW + EMA](hf/mlx-fused-adamw-ema/) | Clips gradients and updates weights, moments and a moving average. | Slower on the small test below. Needs supported initialized state. |
+| [LoRA merge](hf/mlx-lora-merge/) | Adds a low-rank correction while the matrix result is still in registers. | Dense tiled weights only. Check both rounding order and read time. |
+| [QK normalization and RoPE](hf/mlx-qk-norm-rope/) | Rescales and rotates queries and keys before attention. | The analytic backward differs from differentiating through rounded intermediates. |
+| [MOSS Image](hf/mlx-moss-image/) | Exposes SITU, modulation, rotary, projection and VAE operations used by the image worker. | Output changes. A host still supplies the model and sampling loop. |
 
 ### A small test that cuts both ways
 
@@ -51,14 +53,14 @@ python -m pip install -e '.[test]'
 python -m pytest -q
 python scripts/check_evidence.py
 python scripts/build_hub.py build/kernels
-python scripts/smoke.py build/kernels
+python scripts/smoke.py hf
 python -m pytest --metal -q tests/test_adamw_ema.py tests/test_lora_merge.py tests/test_spatial_group_norm.py tests/test_downsample_conv.py
 python scripts/benchmark.py
 ```
 
-Use an idle GPU for the last three commands. The build script requires a fresh destination. It creates self-contained JIT packages with digests and a function index. It does not upload them. Inspect the [Hub examples](hf/) before trusting remote code. Version 1 selects the compatibility branch. Pin a full Hub commit for exact reproduction.
+Use an idle GPU for the last three commands. The build script requires a fresh destination. It creates self-contained JIT packages with digests and a function index. It does not upload them. The smoke test loads the checked-in [packages](hf/) locally. Inspect the files before running them. Record the full Git commit for exact reproduction.
 
-The December 30 CPU-default run passed 253 checks and skipped 168. The separate focused Metal run passed 158. The two selections overlap. Optional training paths, other Apple chips, current third-party host integrations and full model training are outside that verification.
+The December 30 CPU-default run passed 254 checks and skipped 168. The separate focused Metal run passed 158. The two selections overlap. Optional training paths, other Apple chips, current third-party host integrations and full model training are outside that verification.
 
 ## What lives here
 

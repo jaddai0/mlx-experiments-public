@@ -1,0 +1,24 @@
+{
+  "name": "mlx-fused-adamw-ema",
+  "version": 1,
+  "id": "_mlx_fused_adamw_ema_metal_79db66e582b9",
+  "source": "https://github.com/jaddai0/mlx-experiments-public",
+  "license": "LicenseRef-MITNC-1.0",
+  "backend": {
+    "type": "metal"
+  },
+  "digest": {
+    "algorithm": "sha256",
+    "files": {
+      "adamw_ema.py": "a3V/g3cZykUU2LUmFXGlxgRGWegHBwooc6New+DL5+g=",
+      "bf16_adamw.py": "egE2naAld0BrNdzbYzPf9xGBNDNLeJ6x+HR0/C920ew=",
+      "lora_plus_optimizer.py": "tdEZV8xH4OLQNe/HPeNY4unra4Zd5o2rTkDgOeovdHc=",
+      "__init__.py": "LkCG+NTieeDRU/493NXzc21rMC/dLdpbdstFAoVyp4E=",
+      "symbols.json": "Y8vmEhq0nQjquwpGYQkgmyI3o2+G0Hl+11WRw0iJwVw="
+    }
+  },
+  "build-layout": "files",
+  "kernels-minver": "0.19.0",
+  "python-depends": [],
+  "kernel-depends": []
+}

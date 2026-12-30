@@ -1,7 +1,7 @@
 ---
 license: other
 license_name: mitnc-1.0
-license_link: https://huggingface.co/kernels/jaddai/mlx-fused-adamw-ema/blob/main/LICENSE
+license_link: https://github.com/jaddai0/mlx-experiments-public/blob/main/LICENSE
 tags:
 - kernels
 - mlx
@@ -28,11 +28,15 @@ A smaller case lost. With one 1024² tensor and optimizer initialization in each
 
 On Apple silicon with Python 3.12, install `mlx==0.32.5` and `kernels==0.19.3`. The Metal shaders compile at first use. Review the source before allowing this repository to execute code.
 
+From the root of the [GitHub checkout](https://github.com/jaddai0/mlx-experiments-public), run the local example. No account, network access or model weights are required after installation.
+
 ```python
 import mlx.core as mx
-from kernels import get_kernel
-k = get_kernel("jaddai/mlx-fused-adamw-ema", version=1, backend="metal",
-               trust_remote_code=["jaddai/mlx-fused-adamw-ema"])
+from pathlib import Path
+from kernels import get_local_kernel
+
+k = get_local_kernel(Path("hf/mlx-fused-adamw-ema").resolve(), backend="metal",
+                     trust_remote_code=True)
 import mlx.optimizers as optim
 p = {"w": mx.ones((64, 64))}
 shadow = p.copy()
@@ -46,6 +50,14 @@ p, shadow = result.parameters, result.ema
 mx.eval(p, shadow)
 ```
 
-[Public source and tests](https://github.com/jaddai0/mlx-experiments-public) · [Build script](https://github.com/jaddai0/mlx-experiments-public/blob/main/scripts/build_hub.py) · [License](https://huggingface.co/kernels/jaddai/mlx-fused-adamw-ema/blob/main/LICENSE)
+Once the corresponding v1 release is available on the Hub, you can replace the local loader with this call. Review the published revision before granting trust.
+
+```python
+from kernels import get_kernel
+k = get_kernel("jaddai/mlx-fused-adamw-ema", version=1, backend="metal",
+               trust_remote_code=["jaddai/mlx-fused-adamw-ema"])
+```
+
+[Public source and tests](https://github.com/jaddai0/mlx-experiments-public) · [Build script](https://github.com/jaddai0/mlx-experiments-public/blob/main/scripts/build_hub.py) · [License](https://github.com/jaddai0/mlx-experiments-public/blob/main/LICENSE)
 
 MITNC-1.0 is a source-available, MIT-derived license. It excludes Anthropic, PBC and the parties defined in Section 2. Keep the notice and exclusion when redistributing. Upstream dependencies retain their own licenses.

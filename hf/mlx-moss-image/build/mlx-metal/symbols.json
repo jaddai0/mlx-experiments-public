@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "module": "_mlx_moss_image_metal_34c88fc7679a",
+  "functions": [
+    {
+      "name": "situ",
+      "qualname": "situ",
+      "module": "_mlx_moss_image_metal_34c88fc7679a.moss_ops",
+      "kind": "function",
+      "doc": "Fused SITU on packed [hidden, gate] along the last dimension.",
+      "signature": {
+        "parameters": [
+          {
+            "name": "u",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": null
+          }
+        ],
+        "return_annotation": null
+      }
+    },
+    {
+      "name": "project",
+      "qualname": "project",
+      "module": "_mlx_moss_image_metal_34c88fc7679a.moss_ops",
+      "kind": "function",
+      "doc": "C12 dense tile on a single batch. Weight is [out, in].",
+      "signature": {
+        "parameters": [
+          {
+            "name": "x",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": null
+          },
+          {
+            "name": "weight",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": null
+          }
+        ],
+        "return_annotation": null
+      }
+    },
+    {
+      "name": "supports_rms",
+      "qualname": "supports_rms",
+      "module": "_mlx_moss_image_metal_34c88fc7679a.native_rounding",
+      "kind": "function",
+      "doc": "One threadgroup per row, 32 to 1024 threads with four adjacent reads per lane.",
+      "signature": {
+        "parameters": [
+          {
+            "name": "x",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "mx.array"
+          },
+          {
+            "name": "weight",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "mx.array"
+          },
+          {
+            "name": "shift",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "mx.array"
+          },
+          {
+            "name": "scale",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "mx.array"
+          }
+        ],
+        "return_annotation": "bool"
+      }
+    },
+    {
+      "name": "rms_modulate",
+      "qualname": "rms_modulate",
+      "module": "_mlx_moss_image_metal_34c88fc7679a.native_rounding",
+      "kind": "function",
+      "doc": "Fused RMSNorm(x) * (1 + scale) + shift with intermediate casts.",
+      "signature": {
+        "parameters": [
+          {
+            "name": "x",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "mx.array"
+          },
+          {
+            "name": "weight",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "mx.array"
+          },
+          {
+            "name": "shift",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "mx.array"
+          },
+          {
+            "name": "scale",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "mx.array"
+          },
+          {
+            "name": "eps",
+            "kind": "KEYWORD_ONLY",
+            "default": null,
+            "annotation": "float"
+          }
+        ],
+        "return_annotation": "mx.array"
+      }
+    },
+    {
+      "name": "inference_qk",
+      "qualname": "inference_qk",
+      "module": "_mlx_moss_image_metal_34c88fc7679a.qk_norm_rope",
+      "kind": "function",
+      "doc": "BF16 [sin | cos] inference. Return None for callers to run their native QK path.\n\nKeep weights and the table in BF16. MOSS rounds each RoPE product before summation.\nTraining continues to use qk_norm_rope and its analytic VJP.",
+      "signature": {
+        "parameters": [
+          {
+            "name": "q",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "mx.array"
+          },
+          {
+            "name": "k",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "mx.array"
+          },
+          {
+            "name": "wq",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "mx.array"
+          },
+          {
+            "name": "wk",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "mx.array"
+          },
+          {
+            "name": "rope",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "mx.array"
+          },
+          {
+            "name": "heads",
+            "kind": "KEYWORD_ONLY",
+            "default": null,
+            "annotation": "int"
+          },
+          {
+            "name": "eps",
+            "kind": "KEYWORD_ONLY",
+            "default": null,
+            "annotation": "float"
+          },
+          {
+            "name": "round_products",
+            "kind": "KEYWORD_ONLY",
+            "default": null,
+            "annotation": "bool"
+          }
+        ],
+        "return_annotation": "tuple[mx.array, mx.array] | None"
+      }
+    },
+    {
+      "name": "norm_silu",
+      "qualname": "norm_silu",
+      "module": "_mlx_moss_image_metal_34c88fc7679a.spatial_group_norm",
+      "kind": "function",
+      "doc": "Optionally mirror one pixel on all sides after the activation (NHWC).",
+      "signature": {
+        "parameters": [
+          {
+            "name": "norm",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "nn.GroupNorm"
+          },
+          {
+            "name": "x",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "mx.array"
+          },
+          {
+            "name": "dtype",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "mx.Dtype"
+          },
+          {
+            "name": "reflect",
+            "kind": "KEYWORD_ONLY",
+            "default": "False",
+            "annotation": "bool"
+          }
+        ],
+        "return_annotation": "mx.array"
+      }
+    }
+  ],
+  "layers": []
+}

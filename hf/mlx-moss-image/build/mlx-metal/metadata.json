@@ -1,0 +1,30 @@
+{
+  "name": "mlx-moss-image",
+  "version": 1,
+  "id": "_mlx_moss_image_metal_34c88fc7679a",
+  "source": "https://github.com/jaddai0/mlx-experiments-public",
+  "license": "LicenseRef-MITNC-1.0",
+  "backend": {
+    "type": "metal"
+  },
+  "digest": {
+    "algorithm": "sha256",
+    "files": {
+      "moss_inference.py": "A1k9EdbFSQTmfc6aJ+BPjaXu4Hd7fXxZ9MtDY7xUSgo=",
+      "native_rounding.py": "wcm42xY/SOzT7rocwY60Hk/fsDja/CydI9vCzfit2eQ=",
+      "qk_norm_rope.py": "ebnpGUShpzQaWCkg5r53+bwcYMPa4Xn6nL7YtBFmdRc=",
+      "attention.py": "OpTXb1nnIOAAu6tqkmt8OV/8+eVbHNjSTGvcORoCWFU=",
+      "frozen_gemm.py": "h/8mLG1bPo7d+umsvMhX8RazhUHwGxULqLyKc3LMhcY=",
+      "spatial_group_norm.py": "9j1oouPDD8f2dw/+GWOflw/saLirwNomckJn2dHun2Q=",
+      "upsample_conv.py": "jRTn2hmA3J8RfjuqDwFCFrpyTZ2+NsUPE2eo/hNvHbA=",
+      "downsample_conv.py": "YY4W2wY6C5DiU9tQtNasBkps9YxhcLqBCQmtLakRuak=",
+      "moss_ops.py": "Zw9Tu4mf4FuPZxFeQavZJmmlLU93eqaLV2gWGsqtLnI=",
+      "__init__.py": "TWAQe6C770hn7mACBoBbwiZ15oLbIvMaD0VERwDPK/E=",
+      "symbols.json": "s9UewReFIn6SCUaa3MtpHvymwHMmKJFNE7jb5tBB17E="
+    }
+  },
+  "build-layout": "files",
+  "kernels-minver": "0.19.0",
+  "python-depends": [],
+  "kernel-depends": []
+}

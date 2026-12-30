@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "module": "_mlx_lora_merge_metal_eb136946a425",
+  "functions": [
+    {
+      "name": "try_merge",
+      "qualname": "try_merge",
+      "module": "_mlx_lora_merge_metal_eb136946a425.lora_merge",
+      "kind": "function",
+      "doc": "Optional fast path for a frozen copy. The caller owns the portable fallback.\n\nTraining saturates FP16. Inference leaves overflow visible to the all-layer\nfinite check. Intermediate sums in stacked adapters stay in FP32.",
+      "signature": {
+        "parameters": [
+          {
+            "name": "w",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": null
+          },
+          {
+            "name": "a",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": null
+          },
+          {
+            "name": "b",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": null
+          },
+          {
+            "name": "scale",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "float"
+          },
+          {
+            "name": "dtype",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "mx.Dtype"
+          },
+          {
+            "name": "saturate",
+            "kind": "KEYWORD_ONLY",
+            "default": null,
+            "annotation": "bool"
+          }
+        ],
+        "return_annotation": "mx.array | None"
+      }
+    },
+    {
+      "name": "try_measured_bake",
+      "qualname": "try_measured_bake",
+      "module": "_mlx_lora_merge_metal_eb136946a425.lora_merge",
+      "kind": "function",
+      "doc": "Bake one dense adapter and reduce the retained and intended energies by tile.",
+      "signature": {
+        "parameters": [
+          {
+            "name": "w",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": null
+          },
+          {
+            "name": "a",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": null
+          },
+          {
+            "name": "b",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": null
+          },
+          {
+            "name": "scale",
+            "kind": "POSITIONAL_OR_KEYWORD",
+            "default": null,
+            "annotation": "float"
+          }
+        ],
+        "return_annotation": "tuple[mx.array, mx.array] | None"
+      }
+    }
+  ],
+  "layers": []
+}
