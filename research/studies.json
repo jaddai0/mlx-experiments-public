@@ -1,0 +1,1231 @@
+[
+  {
+    "study": 1,
+    "source_sha256": "27f1ce80dcd61079ca9211ce82772e6c2d8aec80ee187fea237d9e5c5caaf9f3",
+    "decision": "inconclusive",
+    "checks": [],
+    "study_name": "Anima accumulation"
+  },
+  {
+    "study": 2,
+    "source_sha256": "db05017e9355ee64b1377bd349ad75b828c8fd26d8f610e4e4c18f117f028f74",
+    "decision": "promote",
+    "checks": [
+      {
+        "check": 1,
+        "status": "pass",
+        "check_name": "R1"
+      },
+      {
+        "check": 2,
+        "status": "pass",
+        "check_name": "R2"
+      },
+      {
+        "check": 3,
+        "status": "pass",
+        "check_name": "R3"
+      },
+      {
+        "check": 4,
+        "status": "pass",
+        "check_name": "R4"
+      },
+      {
+        "check": 5,
+        "status": "pass",
+        "check_name": "R5"
+      },
+      {
+        "check": 6,
+        "status": "pass",
+        "check_name": "R6"
+      },
+      {
+        "check": 7,
+        "status": "pass",
+        "check_name": "R7"
+      },
+      {
+        "check": 8,
+        "status": "pass",
+        "check_name": "R8"
+      },
+      {
+        "check": 9,
+        "status": "pass",
+        "check_name": "R9"
+      },
+      {
+        "check": 10,
+        "status": "pass",
+        "check_name": "R10"
+      },
+      {
+        "check": 11,
+        "status": "pass",
+        "check_name": "R11"
+      },
+      {
+        "check": 12,
+        "status": "pass",
+        "check_name": "R12"
+      },
+      {
+        "check": 13,
+        "status": "pass",
+        "check_name": "R13"
+      },
+      {
+        "check": 14,
+        "status": "reject",
+        "check_name": "R14"
+      }
+    ],
+    "study_name": "Anima step zero"
+  },
+  {
+    "study": 3,
+    "source_sha256": "34abfe28a3ca4f92e6869718c33bcccc8583657c258fa8e032907df2d89c351b",
+    "decision": "reject",
+    "checks": [
+      {
+        "check": 1,
+        "status": "pass",
+        "check_name": "build"
+      },
+      {
+        "check": 2,
+        "status": "pass",
+        "check_name": "kernel-tests"
+      },
+      {
+        "check": 3,
+        "status": "pass",
+        "check_name": "seam"
+      },
+      {
+        "check": 4,
+        "status": "pass",
+        "check_name": "global-patch-gate"
+      },
+      {
+        "check": 5,
+        "status": "pass",
+        "check_name": "identify"
+      },
+      {
+        "check": 6,
+        "status": "pass",
+        "check_name": "parity"
+      },
+      {
+        "check": 7,
+        "status": "reject",
+        "check_name": "ab-ar"
+      },
+      {
+        "check": 8,
+        "status": "reject",
+        "check_name": "ab-draft"
+      },
+      {
+        "check": 9,
+        "status": "reject",
+        "check_name": "ab-engine"
+      },
+      {
+        "check": 10,
+        "status": "reject",
+        "check_name": "deploy-decision"
+      },
+      {
+        "check": 11,
+        "status": "pass",
+        "check_name": "commit"
+      },
+      {
+        "check": 12,
+        "status": "pass",
+        "check_name": "report"
+      }
+    ],
+    "study_name": "Bonsai 2-bit"
+  },
+  {
+    "study": 4,
+    "source_sha256": "cfe508d3ca17a8351a3f98811d3667925236ebc045276ffe7073947a81ab5524",
+    "decision": "promote",
+    "checks": [
+      {
+        "check": 1,
+        "status": "pass",
+        "check_name": "R1"
+      },
+      {
+        "check": 2,
+        "status": "pass",
+        "check_name": "R2"
+      },
+      {
+        "check": 3,
+        "status": "pass",
+        "check_name": "R3"
+      },
+      {
+        "check": 4,
+        "status": "pass",
+        "check_name": "R4"
+      },
+      {
+        "check": 5,
+        "status": "pass",
+        "check_name": "R5"
+      },
+      {
+        "check": 6,
+        "status": "pass",
+        "check_name": "R6"
+      },
+      {
+        "check": 7,
+        "status": "pass",
+        "check_name": "R7"
+      }
+    ],
+    "study_name": "DiffusionGemma 26B"
+  },
+  {
+    "study": 5,
+    "source_sha256": "eeb30a2d862f1570d580c2c0edf658a3e2d3fa6646925a38ea2c23a47a33beef",
+    "decision": "promote",
+    "checks": [
+      {
+        "check": 1,
+        "status": "pass",
+        "check_name": "R1-port"
+      },
+      {
+        "check": 2,
+        "status": "pass",
+        "check_name": "R2-convert"
+      },
+      {
+        "check": 3,
+        "status": "pass",
+        "check_name": "R3-parity-backbone-tower"
+      },
+      {
+        "check": 4,
+        "status": "pass",
+        "check_name": "R4-parity-codec"
+      },
+      {
+        "check": 5,
+        "status": "pass",
+        "check_name": "R5-quality-teacher-forced"
+      },
+      {
+        "check": 6,
+        "status": "pass",
+        "check_name": "R6-quality-e2e"
+      },
+      {
+        "check": 7,
+        "status": "pass",
+        "check_name": "R7-disk"
+      },
+      {
+        "check": 8,
+        "status": "pass",
+        "check_name": "R8-speed"
+      },
+      {
+        "check": 9,
+        "status": "pass",
+        "check_name": "R9-commit"
+      },
+      {
+        "check": 10,
+        "status": "pass",
+        "check_name": "R10-inventory"
+      }
+    ],
+    "study_name": "Drama3"
+  },
+  {
+    "study": 6,
+    "source_sha256": "3d6d2692660f0ecb7f0bf9b7c6aea9c1c486873c5ee521646e85de11e2d26ce0",
+    "decision": "promote",
+    "checks": [
+      {
+        "check": 1,
+        "status": "pass",
+        "check_name": "identify"
+      },
+      {
+        "check": 2,
+        "status": "pass",
+        "check_name": "c1_rope_cache"
+      },
+      {
+        "check": 3,
+        "status": "pass",
+        "check_name": "c1_compile"
+      },
+      {
+        "check": 4,
+        "status": "pass",
+        "check_name": "c2_fast_kernels"
+      },
+      {
+        "check": 5,
+        "status": "reject",
+        "check_name": "c3_reference_cache"
+      },
+      {
+        "check": 6,
+        "status": "reject",
+        "check_name": "c4_vae_memory"
+      },
+      {
+        "check": 7,
+        "status": "reject",
+        "check_name": "c5_batching"
+      },
+      {
+        "check": 8,
+        "status": "reject",
+        "check_name": "c6_pipelining"
+      },
+      {
+        "check": 9,
+        "status": "pass",
+        "check_name": "parity"
+      },
+      {
+        "check": 10,
+        "status": "pass",
+        "check_name": "e2e_timing"
+      },
+      {
+        "check": 11,
+        "status": "pass",
+        "check_name": "worker"
+      },
+      {
+        "check": 12,
+        "status": "pass",
+        "check_name": "report"
+      }
+    ],
+    "study_name": "FLUX 3 tiles"
+  },
+  {
+    "study": 7,
+    "source_sha256": "9a8569be55948dc6e5a509f784cfe86bf2c1bdb5cafffd55482dee0dfc4199a0",
+    "decision": "reject",
+    "checks": [
+      {
+        "check": 1,
+        "status": "pass",
+        "check_name": "per-shape arms and parity"
+      },
+      {
+        "check": 2,
+        "status": "pass",
+        "check_name": "dependent throughput"
+      },
+      {
+        "check": 3,
+        "status": "pass",
+        "check_name": "register arithmetic peak"
+      },
+      {
+        "check": 4,
+        "status": "pass",
+        "check_name": "drop-in and epilogue"
+      }
+    ],
+    "study_name": "MOSS matrix kernels"
+  },
+  {
+    "study": 8,
+    "source_sha256": "9b3f71887795280eb01c7cd85d9d0315060579b4d178b05b767394c3510098b0",
+    "decision": "inconclusive",
+    "checks": [
+      {
+        "check": 1,
+        "status": "pass",
+        "check_name": "graph"
+      },
+      {
+        "check": 2,
+        "status": "reject",
+        "check_name": "matrix_bf16"
+      },
+      {
+        "check": 3,
+        "status": "pass",
+        "check_name": "matrix_f16"
+      },
+      {
+        "check": 4,
+        "status": "reject",
+        "check_name": "turner"
+      },
+      {
+        "check": 5,
+        "status": "pass",
+        "check_name": "torch"
+      },
+      {
+        "check": 6,
+        "status": "pass",
+        "check_name": "tinygrad"
+      },
+      {
+        "check": 7,
+        "status": "pass",
+        "check_name": "accelerate"
+      },
+      {
+        "check": 8,
+        "status": "pass",
+        "check_name": "coreml"
+      },
+      {
+        "check": 9,
+        "status": "pass",
+        "check_name": "overlap"
+      },
+      {
+        "check": 10,
+        "status": "pass",
+        "check_name": "bridge"
+      },
+      {
+        "check": 11,
+        "status": "pass",
+        "check_name": "ranking"
+      }
+    ],
+    "study_name": "Anima matrix tools"
+  },
+  {
+    "study": 9,
+    "source_sha256": "0ee27983525d3314320d41b91c58144a31c4e7ba2b5e980622ebc43bf4fe9a48",
+    "decision": "reject",
+    "checks": [
+      {
+        "check": 1,
+        "status": "pass",
+        "check_name": "2a"
+      },
+      {
+        "check": 2,
+        "status": "pass",
+        "check_name": "2b"
+      },
+      {
+        "check": 3,
+        "status": "reject",
+        "check_name": "2c"
+      },
+      {
+        "check": 4,
+        "status": "pass",
+        "check_name": "unit"
+      },
+      {
+        "check": 5,
+        "status": "pass",
+        "check_name": "accuracy"
+      },
+      {
+        "check": 6,
+        "status": "pass",
+        "check_name": "model"
+      },
+      {
+        "check": 7,
+        "status": "reject",
+        "check_name": "stageA"
+      },
+      {
+        "check": 8,
+        "status": "reject",
+        "check_name": "stageB"
+      },
+      {
+        "check": 9,
+        "status": "pass",
+        "check_name": "publish"
+      }
+    ],
+    "study_name": "Attention fit"
+  },
+  {
+    "study": 10,
+    "source_sha256": "0adfa3d8cf80535bd2154c5b3fbe8ca3805bcbf12af893727f772510d92c64ed",
+    "decision": "promote",
+    "checks": [
+      {
+        "check": 1,
+        "status": "pass",
+        "check_name": "R1-review-merge"
+      },
+      {
+        "check": 2,
+        "status": "pass",
+        "check_name": "R2-profile-anima"
+      },
+      {
+        "check": 3,
+        "status": "pass",
+        "check_name": "R3-profile-moss"
+      },
+      {
+        "check": 4,
+        "status": "reject",
+        "check_name": "R4-env-sweep"
+      },
+      {
+        "check": 5,
+        "status": "reject",
+        "check_name": "R5-gemm-tiles"
+      },
+      {
+        "check": 6,
+        "status": "pass",
+        "check_name": "R6-mixed-shapes"
+      },
+      {
+        "check": 7,
+        "status": "pass",
+        "check_name": "R7-anima-ab-parity"
+      },
+      {
+        "check": 8,
+        "status": "pass",
+        "check_name": "R8-moss-ab-parity"
+      },
+      {
+        "check": 9,
+        "status": "pass",
+        "check_name": "R9-fullft"
+      },
+      {
+        "check": 10,
+        "status": "pass",
+        "check_name": "R10-merge-report"
+      }
+    ],
+    "study_name": "Mac training R2"
+  },
+  {
+    "study": 11,
+    "source_sha256": "e50df740b027560c7839031f0067186a928a80c95ad48fceaa2404985f5aa0b4",
+    "decision": "promote",
+    "checks": [
+      {
+        "check": 1,
+        "status": "reject",
+        "check_name": "dp-exact-anima"
+      },
+      {
+        "check": 2,
+        "status": "reject",
+        "check_name": "dp-exact-moss"
+      },
+      {
+        "check": 3,
+        "status": "reject",
+        "check_name": "dp-exact-anima-b1"
+      },
+      {
+        "check": 4,
+        "status": "reject",
+        "check_name": "dp-cpu-tests"
+      },
+      {
+        "check": 5,
+        "status": "pass",
+        "check_name": "tiles-probe"
+      },
+      {
+        "check": 6,
+        "status": "pass",
+        "check_name": "tiles-ab"
+      },
+      {
+        "check": 7,
+        "status": "reject",
+        "check_name": "mlx-new-ab"
+      },
+      {
+        "check": 8,
+        "status": "pass",
+        "check_name": "fullft-opt"
+      },
+      {
+        "check": 9,
+        "status": "reject",
+        "check_name": "lorafa"
+      },
+      {
+        "check": 10,
+        "status": "pass",
+        "check_name": "merge-gate"
+      },
+      {
+        "check": 11,
+        "status": "pass",
+        "check_name": "report"
+      },
+      {
+        "check": 12,
+        "status": "pass",
+        "check_name": "tiles-parity"
+      }
+    ],
+    "study_name": "Mac training R3"
+  },
+  {
+    "study": 12,
+    "source_sha256": "5b23f8df7a91853b75562cc57480d37b663fae6fd411e880e6b6554434ca4f83",
+    "decision": "inconclusive",
+    "checks": [
+      {
+        "check": 1,
+        "status": "pass",
+        "check_name": "breakdown"
+      },
+      {
+        "check": 2,
+        "status": "pass",
+        "check_name": "v9run"
+      },
+      {
+        "check": 3,
+        "status": "pass",
+        "check_name": "census"
+      },
+      {
+        "check": 4,
+        "status": "pass",
+        "check_name": "encode_ab"
+      },
+      {
+        "check": 5,
+        "status": "pass",
+        "check_name": "eager_b4"
+      },
+      {
+        "check": 6,
+        "status": "pass",
+        "check_name": "tiles_b4"
+      },
+      {
+        "check": 7,
+        "status": "pass",
+        "check_name": "fullft_run"
+      },
+      {
+        "check": 8,
+        "status": "pass",
+        "check_name": "moss_run"
+      },
+      {
+        "check": 9,
+        "status": "pass",
+        "check_name": "tile_cold"
+      },
+      {
+        "check": 10,
+        "status": "pass",
+        "check_name": "alloc"
+      },
+      {
+        "check": 11,
+        "status": "pass",
+        "check_name": "old_vs_new"
+      },
+      {
+        "check": 12,
+        "status": "pass",
+        "check_name": "ceiling"
+      }
+    ],
+    "study_name": "Mac audit"
+  },
+  {
+    "study": 13,
+    "source_sha256": "f26e36eddd0e924b8f16a4b7a77b7132052c282c632366cd1e081be4e62e7745",
+    "decision": "promote",
+    "checks": [
+      {
+        "check": 1,
+        "status": "pass",
+        "check_name": "hw-ceilings"
+      },
+      {
+        "check": 2,
+        "status": "pass",
+        "check_name": "step-anima-lora"
+      },
+      {
+        "check": 3,
+        "status": "pass",
+        "check_name": "step-anima-full"
+      },
+      {
+        "check": 4,
+        "status": "pass",
+        "check_name": "step-moss"
+      },
+      {
+        "check": 5,
+        "status": "reject",
+        "check_name": "async-pipeline"
+      },
+      {
+        "check": 6,
+        "status": "reject",
+        "check_name": "fused-lora-layout"
+      },
+      {
+        "check": 7,
+        "status": "reject",
+        "check_name": "fp16"
+      },
+      {
+        "check": 8,
+        "status": "pass",
+        "check_name": "fused-qkv"
+      },
+      {
+        "check": 9,
+        "status": "pass",
+        "check_name": "compile-cap"
+      },
+      {
+        "check": 10,
+        "status": "pass",
+        "check_name": "latent-dedup"
+      },
+      {
+        "check": 11,
+        "status": "reject",
+        "check_name": "text-real-length"
+      },
+      {
+        "check": 12,
+        "status": "reject",
+        "check_name": "cpu-offload"
+      },
+      {
+        "check": 13,
+        "status": "pass",
+        "check_name": "concurrency"
+      },
+      {
+        "check": 14,
+        "status": "reject",
+        "check_name": "two-streams"
+      },
+      {
+        "check": 15,
+        "status": "pass",
+        "check_name": "loss-parity"
+      },
+      {
+        "check": 16,
+        "status": "pass",
+        "check_name": "adamw"
+      },
+      {
+        "check": 17,
+        "status": "pass",
+        "check_name": "report"
+      }
+    ],
+    "study_name": "Mac training R1"
+  },
+  {
+    "study": 14,
+    "source_sha256": "9153b6e0cb9fb59a29e42cb5e781594e9fa1ab7f729cb20b8b39b5f887830a06",
+    "decision": "accept",
+    "checks": [
+      {
+        "check": 1,
+        "status": "pass",
+        "check_name": "profile"
+      },
+      {
+        "check": 2,
+        "status": "pass",
+        "check_name": "speed"
+      },
+      {
+        "check": 3,
+        "status": "pass",
+        "check_name": "quality"
+      },
+      {
+        "check": 4,
+        "status": "pass",
+        "check_name": "patches"
+      }
+    ],
+    "study_name": "MiniCPM throughput"
+  },
+  {
+    "study": 15,
+    "source_sha256": "f59e75be9eb32968ddfaa7844bb8875901b20980d11f246b97f45ca0c890c4ed",
+    "decision": "inconclusive",
+    "checks": [
+      {
+        "check": 1,
+        "status": "pass",
+        "check_name": "port-import"
+      },
+      {
+        "check": 2,
+        "status": "pass",
+        "check_name": "download"
+      },
+      {
+        "check": 3,
+        "status": "pass",
+        "check_name": "convert-1b"
+      },
+      {
+        "check": 4,
+        "status": "pass",
+        "check_name": "convert-35b"
+      },
+      {
+        "check": 5,
+        "status": "pass",
+        "check_name": "parity-fork-upstream"
+      },
+      {
+        "check": 6,
+        "status": "reject",
+        "check_name": "parity-reference"
+      },
+      {
+        "check": 7,
+        "status": "pass",
+        "check_name": "data-convert"
+      },
+      {
+        "check": 8,
+        "status": "pass",
+        "check_name": "overfit-canary"
+      },
+      {
+        "check": 9,
+        "status": "pass",
+        "check_name": "save-load-resume"
+      },
+      {
+        "check": 10,
+        "status": "pass",
+        "check_name": "throughput-memory"
+      },
+      {
+        "check": 11,
+        "status": "pass",
+        "check_name": "model-store"
+      }
+    ],
+    "study_name": "MiniCPM parity"
+  },
+  {
+    "study": 16,
+    "source_sha256": "7ad5c80361e6b4771e1f34ca317331fd0ddd1545d25bf4274cfa06f741a1e8c0",
+    "decision": "inconclusive",
+    "checks": [
+      {
+        "check": 1,
+        "status": "pass",
+        "check_name": "download-14b"
+      },
+      {
+        "check": 2,
+        "status": "pass",
+        "check_name": "convert-14b-bf16"
+      },
+      {
+        "check": 3,
+        "status": "pass",
+        "check_name": "quant-14b-8bit"
+      },
+      {
+        "check": 4,
+        "status": "pass",
+        "check_name": "quant-14b-4bit"
+      },
+      {
+        "check": 5,
+        "status": "pass",
+        "check_name": "parity-14b"
+      },
+      {
+        "check": 6,
+        "status": "pass",
+        "check_name": "port-8b-optimizations"
+      },
+      {
+        "check": 7,
+        "status": "reject",
+        "check_name": "context-bench"
+      },
+      {
+        "check": 8,
+        "status": "pass",
+        "check_name": "report-14b"
+      },
+      {
+        "check": 9,
+        "status": "pass",
+        "check_name": "verify-3b-original"
+      },
+      {
+        "check": 10,
+        "status": "pass",
+        "check_name": "convert-3b"
+      },
+      {
+        "check": 11,
+        "status": "pass",
+        "check_name": "draft-3b-for-14b"
+      },
+      {
+        "check": 12,
+        "status": "pass",
+        "check_name": "draft-matrix"
+      },
+      {
+        "check": 13,
+        "status": "pass",
+        "check_name": "draft-combined"
+      },
+      {
+        "check": 14,
+        "status": "pass",
+        "check_name": "report-drafting"
+      }
+    ],
+    "study_name": "Nemotron 14B"
+  },
+  {
+    "study": 17,
+    "source_sha256": "0006f108c53c2f656877cc037cf49eda283c3a3d62150be35d49139da653cd9c",
+    "decision": "inconclusive",
+    "checks": [],
+    "study_name": "Nemotron 3B evaluation"
+  },
+  {
+    "study": 18,
+    "source_sha256": "4b2fe9fcc93475b7364dc22cf5f410da855801ab3f0009e6f74dfa8d3eb4b36b",
+    "decision": "inconclusive",
+    "checks": [
+      {
+        "check": 1,
+        "status": "pass",
+        "check_name": "teacher_compat"
+      },
+      {
+        "check": 2,
+        "status": "pass",
+        "check_name": "distill_parity"
+      },
+      {
+        "check": 3,
+        "status": "pass",
+        "check_name": "teacher_agreement"
+      },
+      {
+        "check": 4,
+        "status": "pass",
+        "check_name": "memory_worst_kd"
+      },
+      {
+        "check": 5,
+        "status": "reject",
+        "check_name": "teacher_spec_lora"
+      },
+      {
+        "check": 6,
+        "status": "pass",
+        "check_name": "memory_near_threshold_kd"
+      },
+      {
+        "check": 7,
+        "status": "pass",
+        "check_name": "throughput_kd"
+      },
+      {
+        "check": 8,
+        "status": "reject",
+        "check_name": "teacher_batching"
+      },
+      {
+        "check": 9,
+        "status": "pass",
+        "check_name": "pilot_launch_gate"
+      },
+      {
+        "check": 10,
+        "status": "pending",
+        "check_name": "no_teacher_control"
+      },
+      {
+        "check": 11,
+        "status": "pending",
+        "check_name": "pilot_eval"
+      }
+    ],
+    "study_name": "Nemotron 3B distillation"
+  },
+  {
+    "study": 19,
+    "source_sha256": "7071cecd3fa8529fcd4509dd60982c8c84db0985b2179abda63fc6d1b0a52f58",
+    "decision": "promote",
+    "checks": [
+      {
+        "check": 1,
+        "status": "pass",
+        "check_name": "train_300"
+      },
+      {
+        "check": 2,
+        "status": "pass",
+        "check_name": "big_evals"
+      },
+      {
+        "check": 3,
+        "status": "pass",
+        "check_name": "verdict"
+      },
+      {
+        "check": 4,
+        "status": "pass",
+        "check_name": "drafting_check"
+      },
+      {
+        "check": 5,
+        "status": "pass",
+        "check_name": "vision_gate"
+      },
+      {
+        "check": 6,
+        "status": "pass",
+        "check_name": "retention"
+      },
+      {
+        "check": 7,
+        "status": "pass",
+        "check_name": "throughput_measure"
+      }
+    ],
+    "study_name": "Nemotron 3B concurrency"
+  },
+  {
+    "study": 20,
+    "source_sha256": "59be914af29ebb6feddc4c3da3ee3fb4489b9fbed586ae619215a9ff55e83eed",
+    "decision": "promote",
+    "checks": [
+      {
+        "check": 1,
+        "status": "pass",
+        "check_name": "memcheck_1540_long"
+      },
+      {
+        "check": 2,
+        "status": "pass",
+        "check_name": "throughput_matched"
+      },
+      {
+        "check": 3,
+        "status": "pass",
+        "check_name": "provenance_launch"
+      },
+      {
+        "check": 4,
+        "status": "pass",
+        "check_name": "batching_parity"
+      },
+      {
+        "check": 5,
+        "status": "reject",
+        "check_name": "batching_speed_matched"
+      },
+      {
+        "check": 6,
+        "status": "pass",
+        "check_name": "run4_training"
+      },
+      {
+        "check": 7,
+        "status": "pass",
+        "check_name": "run4_evals"
+      },
+      {
+        "check": 8,
+        "status": "pass",
+        "check_name": "closeout"
+      }
+    ],
+    "study_name": "Nemotron 3B recomputation"
+  },
+  {
+    "study": 21,
+    "source_sha256": "5a3696627d39743a5f402746acfcdfdb8b7d5d137f2357aa35d73b6f281eaf16",
+    "decision": "inconclusive",
+    "checks": [],
+    "study_name": "Nemotron VLM 8B"
+  },
+  {
+    "study": 22,
+    "source_sha256": "3b8e4c04f00b444b84c59db77704e7e4e614da1f7c18870c9e071d15f93d57cc",
+    "decision": "promote",
+    "checks": [
+      {
+        "check": 1,
+        "status": "pass",
+        "check_name": "convert-swift"
+      },
+      {
+        "check": 2,
+        "status": "pass",
+        "check_name": "convert-hemmingway"
+      },
+      {
+        "check": 3,
+        "status": "pass",
+        "check_name": "convert-searchswarm"
+      },
+      {
+        "check": 4,
+        "status": "pass",
+        "check_name": "bonsai-spec"
+      },
+      {
+        "check": 5,
+        "status": "pass",
+        "check_name": "huihui-spec"
+      },
+      {
+        "check": 6,
+        "status": "pass",
+        "check_name": "mtp-vs-dflash2"
+      },
+      {
+        "check": 7,
+        "status": "pass",
+        "check_name": "lossless"
+      },
+      {
+        "check": 8,
+        "status": "pass",
+        "check_name": "quality"
+      },
+      {
+        "check": 9,
+        "status": "pass",
+        "check_name": "vision-canary"
+      },
+      {
+        "check": 10,
+        "status": "pass",
+        "check_name": "serve"
+      },
+      {
+        "check": 11,
+        "status": "pass",
+        "check_name": "report"
+      }
+    ],
+    "study_name": "Qwen 3.8 27B"
+  },
+  {
+    "study": 23,
+    "source_sha256": "409fab28f05a688c461ce88dbeca064f91a44be66552a18f6687543472727637",
+    "decision": "reject",
+    "checks": [
+      {
+        "check": 1,
+        "status": "pass",
+        "check_name": "R1"
+      },
+      {
+        "check": 2,
+        "status": "pass",
+        "check_name": "R2"
+      },
+      {
+        "check": 3,
+        "status": "pass",
+        "check_name": "R3"
+      },
+      {
+        "check": 4,
+        "status": "pass",
+        "check_name": "R4"
+      },
+      {
+        "check": 5,
+        "status": "pass",
+        "check_name": "R5"
+      },
+      {
+        "check": 6,
+        "status": "reject",
+        "check_name": "R6"
+      },
+      {
+        "check": 7,
+        "status": "reject",
+        "check_name": "R7"
+      }
+    ],
+    "study_name": "Realtime Venus"
+  },
+  {
+    "study": 24,
+    "source_sha256": "e0d2b90f72187ed26f61a753a67642423c36f4e9e73551e3421aa1ed5dc463a3",
+    "decision": "promote",
+    "checks": [
+      {
+        "check": 1,
+        "status": "pass",
+        "check_name": "R1"
+      },
+      {
+        "check": 2,
+        "status": "pass",
+        "check_name": "R2"
+      },
+      {
+        "check": 3,
+        "status": "pass",
+        "check_name": "R3"
+      },
+      {
+        "check": 4,
+        "status": "pass",
+        "check_name": "R4"
+      },
+      {
+        "check": 5,
+        "status": "pass",
+        "check_name": "R5"
+      }
+    ],
+    "study_name": "WEMM Omni"
+  }
+]
